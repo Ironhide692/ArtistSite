@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       if (res.ok) {
-        showToast("Thanks! Your message was sent. I wll get back to you soon.", "success");
+        showToast("Thanks! Your message was sent. I will get back to you soon.", "success");
         form.reset();
       } else {
         showToast("Hmm, something went wrong. Please try again or email me directly.", "error", 5000);
