@@ -1,0 +1,206 @@
+/* =========================================================
+   Gallery page: one wall with everything
+   1. Title   2. The wall   3. Full-screen viewer   4. Phones
+   ========================================================= */
+
+/* ---------- 1. Title ---------- */
+.gallery {
+  position: relative;
+  z-index: 1;
+  width: min(1400px, 94%);
+  margin: 0 auto;
+  padding: 40px 0 24px;
+}
+
+.gallery__title {
+  margin: 0 0 12px;
+  font: 600 clamp(44px, 6vw, 72px) / 1.05 var(--ff-serif);
+}
+
+.gallery .tabs {
+  margin-bottom: 24px;
+}
+
+/* ---------- 2. The wall: rows that fill the width, nothing cropped ---------- */
+.wall {
+  --row: 190px; /* bigger number = bigger pictures, fewer per row */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* keeps the last row from stretching */
+.wall::after {
+  content: "";
+  flex-grow: 1000000;
+}
+
+.shot {
+  --ratio: 1.5; /* width / height, replaced by main.js */
+  position: relative;
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  aspect-ratio: var(--ratio);
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--ff-sans);
+  text-align: left;
+  cursor: zoom-in;
+  transition: filter 0.35s;
+}
+
+.shot img,
+.shot video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* name and band, shown on hover */
+.shot__title,
+.shot__band {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  z-index: 1;
+  text-shadow: 0 1px 8px #000;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.shot__title {
+  bottom: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.shot[data-type="video"] .shot__title {
+  bottom: 30px;
+}
+
+.shot__band {
+  bottom: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* play mark on clips */
+.shot[data-type="video"]::after {
+  content: "▶";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(7, 8, 11, 0.75);
+  font-size: 11px;
+}
+
+.shot:focus-visible .shot__title,
+.shot:focus-visible .shot__band {
+  opacity: 1;
+}
+
+/* on computers: the one you point at stays lit, the others dim */
+@media (hover: hover) {
+  .wall:hover .shot {
+    filter: brightness(0.5);
+  }
+
+  .wall .shot:hover {
+    filter: none;
+  }
+
+  .shot:hover .shot__title,
+  .shot:hover .shot__band {
+    opacity: 1;
+  }
+}
+
+/* ---------- 3. Full-screen viewer ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.93);
+}
+
+.lightbox__inner img,
+.lightbox__inner video {
+  max-width: min(1200px, 92vw);
+  max-height: 85vh;
+  border-radius: 10px;
+}
+
+.lightbox button {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.85);
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.lightbox button:hover {
+  border-color: var(--neon);
+  box-shadow: 0 0 14px rgba(143, 124, 255, 0.35);
+}
+
+.lightbox__close {
+  top: 24px;
+  right: 24px;
+}
+
+.lightbox__nav--prev {
+  left: 16px;
+}
+
+.lightbox__nav--next {
+  right: 16px;
+}
+
+/* name under the open photo or clip */
+.lightbox__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox__inner img,
+.lightbox__inner video {
+  max-height: 80vh;
+}
+
+.lightbox__caption {
+  margin: 0;
+  text-align: center;
+  font: 600 1.15rem var(--ff-serif);
+}
+
+/* ---------- 4. Phones ---------- */
+@media (max-width: 640px) {
+  .wall {
+    --row: 105px;
+    gap: 6px;
+  }
+}
